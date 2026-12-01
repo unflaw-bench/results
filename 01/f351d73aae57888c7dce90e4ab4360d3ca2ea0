@@ -1,0 +1,20 @@
+index.html
+  s_475ac67dae2135::t_acfb15c0de4fbc 2,8
+  s_475ac67dae2135::t_e7cab8d3e59bc0 9,12-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "01f351d73aae57888c7dce90e4ab4360d3ca2ea0",
+  "prompts": {},
+  "sessions": {
+    "s_475ac67dae2135": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a232c4-9c84-79b0-9a60-e031f3bd1381",
+        "model": "gpt-6-sol"
+      },
+      "human_author": null
+    }
+  }
+}
