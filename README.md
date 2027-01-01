@@ -4,34 +4,9 @@ Eight runs of Unflaw on the offline set of [Martian's Code Review Bench](https:/
 
 These are our own runs, not Martian's, and not an official leaderboard entry. Martian scores every tool on its board itself.
 
-## Results
+The results, with their intervals and method, are in [report/REPORT.md](report/REPORT.md).
 
-| Run | Date | Verifier | Hits of 158 | Wrong | Precision | Recall | F1 | F2 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 20 Nov 2026 | on | 96 | 205 | .319 | .608 | .418 | .514 |
-| 2 | 20 Nov 2026 | on | 87 | 193 | .311 | .551 | .397 | .477 |
-| 3 | 20 Nov 2026 | on | 100 | 187 | .348 | .633 | .449 | .544 |
-| 4 | 20 Nov 2026 | on | 89 | 195 | .313 | .563 | .403 | .486 |
-| 5 | 20 Nov 2026 | off | 101 | 311 | .245 | .639 | .354 | .484 |
-| 6 | 20 Nov 2026 | off | 93 | 284 | .247 | .589 | .348 | .461 |
-| 7 | 20 Nov 2026 | off | 101 | 286 | .261 | .639 | .371 | .496 |
-| 8 | 20 Nov 2026 | off | 102 | 281 | .266 | .646 | .377 | .502 |
-| **Mean, verifier on** | | | **93.0** | **195.0** | **.323** | **.589** | **.417** | **.505** |
-| **Mean, verifier off** | | | **99.3** | **290.5** | **.255** | **.628** | **.362** | **.486** |
-
-The number we quote is the verifier-on mean: F2 .505 (sd .030, range .477 to .544). Two runs of the same configuration differed by .067, so we do not quote any single run. On Martian's board (Core set, same judge model) that mean would sit 12th of 21 rows. The board rows are single runs that Martian made itself.
-
-Every full run of this configuration is reported, low ones included. Nothing was re-run to get a better number. One comparison run of an older configuration, made the same day, is not included.
-
-Intervals, golden coverage and the board table are in [report/REPORT.md](report/REPORT.md).
-
-## The verifier
-
-The verifier is a step that checks each candidate finding before it is published. It can drop a finding or merge it into another one.
-
-With the verifier on, each run had about 6 fewer hits and about 96 fewer wrong comments. Pooled over the four pairs of runs, F2 was .020 higher (paired 95% interval -.001 to +.039, which includes zero).
-
-The verifier-off runs are derived, not reviewed again. For each verifier-on run, the same candidates pass through unverified and are judged again. Run 5 comes from run 1, run 6 from run 2, run 7 from run 3 and run 8 from run 4. So runs 5 to 8 are not independent of runs 1 to 4.
+Runs 1 to 4 used the verifier, a step that checks each candidate finding before it is published. Runs 5 to 8 are derived from runs 1 to 4, in order: the same candidates pass through unverified and are judged again. So runs 5 to 8 are not independent.
 
 ## How the runs were made
 
@@ -55,19 +30,16 @@ Our tool key in these files is `angada`.
 
 - `runs.json`: one entry per run: date, verifier, the run it was derived from, pins, benchmark, judge, profile, beta, the original harness tool key, reviews not completed, derivation exceptions and totals.
 - `report/`: the detailed report (`REPORT.md`), the same numbers as `report.json`, and the board rows used for context (`leaderboard.json`).
-- `scripts/aggregate.py`: recomputes every table here and in the report from the files.
+- `scripts/aggregate.py`: recomputes every table in the report from the files.
 - The other scripts in `scripts/` belong to an earlier single-run flow. They did not produce these runs.
 
-## Checking the numbers
-
-The raw totals in `evaluations.json` cover all 173 golden comments. Hits over all 173: 100, 89, 103, 93, 106, 95, 104 and 106 in runs 1 to 8. The board's default view is the Core set: it leaves out the 15 golden comments in the style and speculative categories and keeps 158. `aggregate.py` counts a hit or a miss only when the golden comment's category is bug, security, concurrency, data, api, perf, test_gap or doc_defect. It takes the category from the verdict, or else looks up the golden comment's text in `benchmark_data.json`. Wrong comments count in full. This mirrors `_compute_profile_metrics` in Martian's `offline/analysis/benchmark_dashboard.py`.
+## Checking the runs
 
 ```
 python3 scripts/aggregate.py
 ```
 
-It uses only the Python standard library. It prints the table above first, then the tables in the report. With `--json report/report.json` it also writes the machine-readable report.
-
+The script recomputes every table in the report from the files. It uses only the Python standard library.
 ## Limitations
 
 - The judge was reached through a gateway. We did not verify that it served the same snapshot as the board's judge.
