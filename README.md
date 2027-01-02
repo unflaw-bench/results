@@ -4,7 +4,7 @@ Eight runs of Unflaw on the offline set of [Martian's Code Review Bench](https:/
 
 These are our own runs, not Martian's, and not an official leaderboard entry. Martian scores every tool on its board itself.
 
-The results, with their intervals and method, are in [report/REPORT.md](report/REPORT.md).
+The method, the exceptions and the limits are in [report/REPORT.md](report/REPORT.md).
 
 Runs 1 to 4 used the verifier, a step that checks each candidate finding before it is published. Runs 5 to 8 are derived from runs 1 to 4, in order: the same candidates pass through unverified and are judged again. So runs 5 to 8 are not independent.
 
@@ -28,9 +28,9 @@ Each `run-N/` folder holds:
 
 Our tool key in these files is `angada`.
 
-- `runs.json`: one entry per run: date, verifier, the run it was derived from, pins, benchmark, judge, profile, beta, the original harness tool key, reviews not completed, derivation exceptions and totals.
-- `report/`: the detailed report (`REPORT.md`), the same numbers as `report.json`, and the board rows used for context (`leaderboard.json`).
-- `scripts/aggregate.py`: recomputes every table in the report from the files.
+- `runs.json`: one entry per run: date, verifier, the run it was derived from, pins, benchmark, judge, profile, beta, the original harness tool key, reviews not completed and derivation exceptions.
+- `report/REPORT.md`: the detailed report.
+- `scripts/aggregate.py`: recomputes the scores from the files.
 - The other scripts in `scripts/` belong to an earlier single-run flow. They did not produce these runs.
 
 ## Checking the runs
@@ -39,7 +39,7 @@ Our tool key in these files is `angada`.
 python3 scripts/aggregate.py
 ```
 
-The script recomputes every table in the report from the files. It uses only the Python standard library.
+The script recomputes the scores from the files. It uses only the Python standard library.
 ## Limitations
 
 - The judge was reached through a gateway. We did not verify that it served the same snapshot as the board's judge.

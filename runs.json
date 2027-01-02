@@ -45,16 +45,7 @@
           "status": "partial:degraded"
         }
       ],
-      "derivation": null,
-      "totals": {
-        "tp": 96,
-        "fp": 205,
-        "fn": 62,
-        "precision": 0.3189,
-        "recall": 0.6076,
-        "f1": 0.4183,
-        "f2": 0.5145
-      }
+      "derivation": null
     },
     {
       "run": 2,
@@ -110,16 +101,7 @@
           "status": "partial:degraded"
         }
       ],
-      "derivation": null,
-      "totals": {
-        "tp": 87,
-        "fp": 193,
-        "fn": 71,
-        "precision": 0.3107,
-        "recall": 0.5506,
-        "f1": 0.3973,
-        "f2": 0.477
-      }
+      "derivation": null
     },
     {
       "run": 3,
@@ -167,16 +149,7 @@
           "status": "partial:degraded"
         }
       ],
-      "derivation": null,
-      "totals": {
-        "tp": 100,
-        "fp": 187,
-        "fn": 58,
-        "precision": 0.3484,
-        "recall": 0.6329,
-        "f1": 0.4494,
-        "f2": 0.5441
-      }
+      "derivation": null
     },
     {
       "run": 4,
@@ -224,16 +197,7 @@
           "status": "partial:degraded"
         }
       ],
-      "derivation": null,
-      "totals": {
-        "tp": 89,
-        "fp": 195,
-        "fn": 69,
-        "precision": 0.3134,
-        "recall": 0.5633,
-        "f1": 0.4027,
-        "f2": 0.4858
-      }
+      "derivation": null
     },
     {
       "run": 5,
@@ -281,15 +245,6 @@
         "method": "verifier off, replayed on the stored candidates of run 1; no new review was generated",
         "reviews_kept_as_verified": [],
         "candidates_placed_by_published_text": []
-      },
-      "totals": {
-        "tp": 101,
-        "fp": 311,
-        "fn": 57,
-        "precision": 0.2451,
-        "recall": 0.6392,
-        "f1": 0.3544,
-        "f2": 0.4837
       }
     },
     {
@@ -357,15 +312,6 @@
             "candidates": 1
           }
         ]
-      },
-      "totals": {
-        "tp": 93,
-        "fp": 284,
-        "fn": 65,
-        "precision": 0.2467,
-        "recall": 0.5886,
-        "f1": 0.3477,
-        "f2": 0.4609
       }
     },
     {
@@ -420,15 +366,6 @@
           "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/5"
         ],
         "candidates_placed_by_published_text": []
-      },
-      "totals": {
-        "tp": 101,
-        "fp": 286,
-        "fn": 57,
-        "precision": 0.261,
-        "recall": 0.6392,
-        "f1": 0.3706,
-        "f2": 0.4956
       }
     },
     {
@@ -483,15 +420,6 @@
           "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/5"
         ],
         "candidates_placed_by_published_text": []
-      },
-      "totals": {
-        "tp": 102,
-        "fp": 281,
-        "fn": 56,
-        "precision": 0.2663,
-        "recall": 0.6456,
-        "f1": 0.3771,
-        "f2": 0.5025
       }
     }
   ]
