@@ -92,8 +92,8 @@ def load_run(root, entry, tool):
     bench = load(d / "benchmark_data.json")
     counts = per_pr_counts(evals, bench, tool)
     m = metrics(*(sum(c[k] for c in counts.values()) for k in ("tp", "fp", "fn")))
-    stored = entry["totals"]
-    if any(m[k] != stored[k] for k in ("tp", "fp", "fn")) or any(round(m[k], 4) != stored[k] for k in ("precision", "recall", "f1", "f2")):
+    stored = entry.get("totals")
+    if stored and (any(m[k] != stored[k] for k in ("tp", "fp", "fn")) or any(round(m[k], 4) != stored[k] for k in ("precision", "recall", "f1", "f2"))):
         sys.exit(f"{d.name}: totals from evaluations.json differ from runs.json")
     not_completed = {x["pr"]: x["status"] for x in entry["reviews_not_completed"]}
     status = {u: not_completed.get(u, "completed") for u in counts}
@@ -171,10 +171,11 @@ def build(root, resamples, seed):
         coverage[arm] = {"core_goldens": len(hits),
                          "hit_in_k_runs": {str(k): hist.get(k, 0) for k in range(len(rs) + 1)},
                          "hit_in_any_run": sum(bool(v) for v in hits.values())}
-    board_doc = load(root / "report" / "leaderboard.json")
+    board_path = root / "report" / "leaderboard.json"
+    board_doc = load(board_path) if board_path.exists() else None
     on = arms.get("on")
-    board = [dict(x, self_run=False) for x in board_doc["rows"]]
-    if on:
+    board = [dict(x, self_run=False) for x in board_doc["rows"]] if board_doc else []
+    if on and board_doc:
         board.append({"tool": f"Angada, verifier on, mean of {on['f2']['n']} self-runs", "f2": 100 * on["f2"]["mean"],
                       "precision": 100 * on["precision"]["mean"], "recall": 100 * on["recall"]["mean"],
                       "tp": on["tp_mean"], "fp": on["fp_mean"], "fn": on["fn_mean"], "prs": on["prs"], "self_run": True})
@@ -182,7 +183,7 @@ def build(root, resamples, seed):
     rank = next((i for i, x in enumerate(board, 1) if x["self_run"]), None)
     return extra, {"schema": "angada-bench.campaign/v1", "campaign": index["campaign"], "profile": "core", "beta": BETA,
             "runs": rows, "arms": arms, "on_minus_off": delta, "coverage": coverage,
-            "leaderboard": {"source": board_doc["source"], "judge": board_doc["judge"], "rows": board,
+            "leaderboard": board_doc and {"source": board_doc["source"], "judge": board_doc["judge"], "rows": board,
                             "rank_of_on_mean": rank, "rows_total": len(board)}}
 
 
@@ -240,7 +241,7 @@ def readme_facts(doc, extra):
 
 
 def markdown(doc, extra):
-    out = ["## Results", ""] + results_table(doc, extra) + ["", "## Figures quoted in the README", ""] + readme_facts(doc, extra)
+    out = ["## Results", ""] + results_table(doc, extra) + ["", "## Summary", ""] + readme_facts(doc, extra)
     out += ["", "## Runs", "", "| Run | Verifier | PRs | TP | FP | FN | Precision | Recall | F1 | F2 | Reviews not completed |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in doc["runs"]:
@@ -267,6 +268,8 @@ def markdown(doc, extra):
         h = ", ".join(f"{k}: {v}" for k, v in c["hit_in_k_runs"].items())
         out.append(f"- verifier {arm}: {c['core_goldens']} core goldens; hit in k runs: {h}; hit in at least one run: {c['hit_in_any_run']}.")
     lb = doc["leaderboard"]
+    if not lb:
+        return "\n".join(out) + "\n"
     out += ["", "## Leaderboard context", "", f"Rank of the verifier-on mean: {lb['rank_of_on_mean']} of {lb['rows_total']}.", "",
             "| # | Tool | F2 | Precision | Recall | TP | FP | FN |", "|---|---|---|---|---|---|---|---|"]
     for i, x in enumerate(lb["rows"], 1):
