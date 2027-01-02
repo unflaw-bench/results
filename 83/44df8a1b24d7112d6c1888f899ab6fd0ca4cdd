@@ -1,0 +1,25 @@
+README.md
+  s_931cb1e89c5760::t_ec4bd8330f54bf 7,31-33,42
+report/REPORT.md
+  s_931cb1e89c5760::t_850ae3b388d35f 5,9,11-20,37,40-41,49,52,57
+runs.json
+  s_931cb1e89c5760::t_505c6d4b6e0b91 48,104,152,200
+scripts/aggregate.py
+  s_931cb1e89c5760::t_6f8b7f97a36c40 95-96,174-175,177-178,186,244,271-272
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8344df8a1b24d7112d6c1888f899ab6fd0ca4cdd",
+  "prompts": {},
+  "sessions": {
+    "s_931cb1e89c5760": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cb9a91c5-55f5-4d9c-b307-4be8acb959fd",
+        "model": "unknown"
+      },
+      "human_author": "Kaustav Chakraborty <me@iamkaustav.com>"
+    }
+  }
+}
